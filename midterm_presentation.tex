@@ -142,9 +142,19 @@
 \begin{frame}{Planned next steps}
   \begin{itemize}
     \item Build the distortion/degradation module.
+    \pause
     \item Build a single-prompt baseline end-to-end on a first file type.
+    \pause
     \item Define evaluation criteria: requirement coverage, document realism, diversity of edge cases, generation cost/latency.
-    \item Build a working multi-agent pipeline and re-run the same evaluation.
+    \pause
+    \item Build a working multi-agent pipeline and re-run the same evaluation:
+    \begin{itemize}
+      \footnotesize
+      \item Add one agent at a time, not all four at once.
+      \item Re-run the evaluation after each addition.
+      \item Keep whichever version scores best so far.
+    \end{itemize}
+    \pause
     \item GuI
   \end{itemize}
 \end{frame}
