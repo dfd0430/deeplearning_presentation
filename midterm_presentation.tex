@@ -1,0 +1,164 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds}
+\usepackage{booktabs}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\title{Agentic Testing Factory}
+\subtitle{Midterm Update — BarmeniaGothaer}
+\author{Team \textsc{[Team Name]}} % TODO: fill in team name / members
+\institute{GenAI / Agentic AI Challenge \\ Universit\"at zu K\"oln}
+\date{December 8, 2026}
+
+\begin{document}
+
+% ---------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Our understanding of the use case}
+  \begin{itemize}
+    \item BarmeniaGothaer needs to test systems that consume \textbf{business documents} (specs, forms, claims, contracts).
+    \item Brief: given business requirements \emph{or} example documents, \textbf{auto-generate test cases at scale}.
+    \item Generated artifacts should look like \textbf{real-world documents}.
+  \end{itemize}
+  \vfill
+  \begin{block}{In our own words}
+    Turn a requirements document into a diverse, labeled corpus of realistic test documents that downstream systems can be tested against.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Scope we're focusing on for the MVP}
+  \begin{enumerate}
+    \item \textbf{Rule derivation} — per file type, derive the rule set a valid document must follow.
+    \item \textbf{Document generation} — generate documents per requirement, deliberately varying \emph{which} rule is violated or missing per file.
+    \item \textbf{Realism / degradation} — blur, skew, noise, scan artifacts, handwritten-style rendering.
+  \end{enumerate}
+  \vspace{0.3cm}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Proposed approach — Stage 1: Baseline}
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}[
+      node distance=10mm and 10mm,
+      box/.style={draw, rounded corners, align=center, minimum height=1.1cm, minimum width=2.4cm, font=\small, fill=blue!8},
+      arr/.style={-{Stealth[length=2.5mm]}, thick}
+    ]
+
+    \node[box] (doc1) {Input\\document};
+    \node[box, right=of doc1] (llm) {Single LLM call\\``create files\\like this''};
+    \node[box, right=of llm] (distort) {Distortion\\script};
+    \node[box, right=of distort] (out1) {Test\\document};
+
+    \draw[arr] (doc1) -- (llm);
+    \draw[arr] (llm) -- (distort);
+    \draw[arr] (distort) -- (out1);
+
+    \node[font=\scriptsize, below=2mm of doc1, align=center, text width=2.6cm] {requirements \emph{or}\\example document};
+    \node[font=\scriptsize, below=2mm of llm, align=center, text width=3cm] {one prompt: requirement\\+ rule to violate};
+    \node[font=\scriptsize, below=2mm of distort, align=center, text width=2.6cm] {blur / skew / noise};
+    \node[font=\scriptsize, below=2mm of out1, align=center, text width=2.6cm] {};
+
+  \end{tikzpicture}%
+  }
+  \vfill
+  
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Proposed approach — Stage 2: Agentic pipeline}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+      node distance=10mm and 10mm,
+      box/.style={draw, rounded corners, align=center, minimum height=1.2cm, minimum width=2.3cm, font=\small, fill=blue!8},
+      agentbox/.style={draw, rounded corners, align=center, minimum height=1.2cm, minimum width=2.6cm, font=\small, fill=orange!12},
+      arr/.style={-{Stealth[length=2.5mm]}, thick},
+      callarr/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, dashed}
+    ]
+
+    % mirrors BarmeniaGothaer's own slide 5 layout
+    \node[agentbox] (ctx) {Context\\Agent};
+    \node[agentbox, right=of ctx] (tcd) {Test Case Agent};
+    \node[agentbox, right=of tcd] (tasset) {Test Asset\\Agent};
+    \node[agentbox, right=of tasset] (qual) {Asset Quality\\Agent};
+
+    % Orchestrator bar above the four agents
+    \node[draw, rounded corners, fill=gray!20, font=\small, minimum height=1.1cm,
+          fit=(ctx)(qual), yshift=22mm, align=center] (orch)
+          {\textbf{Orchestrator}};
+
+    \foreach \a in {ctx, tcd, tasset, qual} {
+      \draw[arr] (orch.south -| \a.north) -- (\a.north);
+    }
+
+    % input/output
+    \node[box, left=18mm of ctx] (in2) {example documents\\+ requirements};
+    \node[box, right=18mm of qual] (out2) {Test cases\\\& test assets};
+    \draw[arr] (in2) -- (ctx);
+    \draw[arr] (qual) -- (out2);
+
+    % distortion / obfuscation plugin invoked by the Test Asset Agent (tool call, not a data-flow edge)
+    \node[draw, rounded corners, dashed, fill=green!10, minimum height=1.2cm, minimum width=2.6cm, font=\small, align=center, below=14mm of tasset] (distortplugin) {Distortion\\Plugin};
+    \draw[callarr] (tasset) -- node[right, font=\scriptsize, align=left] {call()\\result} (distortplugin);
+
+  \end{tikzpicture}%
+  }
+
+  \vspace{3mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.24\textwidth}
+      \footnotesize\textbf{Context Agent}\\[1pt]
+      \scriptsize captures business context \& rules
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \footnotesize\textbf{Test Case Doc. Agent}\\[1pt]
+      \scriptsize standard, exception, edge cases
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \footnotesize\textbf{Test Asset Agent}\\[1pt]
+      \scriptsize invokes the distortion plugin 
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \footnotesize\textbf{Asset Quality Agent}\\[1pt]
+      \scriptsize checks coverage, flags gaps/duplicates
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Planned next steps}
+  \begin{itemize}
+    \item Build the distortion/degradation module.
+    \item Build a single-prompt baseline end-to-end on a first file type.
+    \item Define evaluation criteria: requirement coverage, document realism, diversity of edge cases, generation cost/latency.
+    \item Build a working multi-agent pipeline and re-run the same evaluation.
+    \item GuI
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+
+% ---------------------------------------------------------
+\begin{frame}
+  \centering
+  \Huge Thank you!
+  \vspace{0.5cm}
+  \normalsize \\
+  \vspace{0.3cm}
+  Questions \& discussion
+\end{frame}
+
+\end{document}
