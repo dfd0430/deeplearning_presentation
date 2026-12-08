@@ -2,8 +2,8 @@
   "latex-workshop.latex.outDir": "%DIR%",
   "latex-workshop.latex.recipes": [
     {
-      "name": "pdflatex",
-      "tools": ["pdflatex"]
+      "name": "pdflatex x2",
+      "tools": ["pdflatex", "pdflatex"]
     }
   ],
   "latex-workshop.latex.tools": [

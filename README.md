@@ -12,6 +12,7 @@ Requires a LaTeX distribution (e.g. MiKTeX or TeX Live) with `pdflatex`.
 
 ```
 pdflatex midterm_presentation.tex
+pdflatex midterm_presentation.tex   # second pass fills in the total slide count
 ```
 
 Opening this folder in VS Code with the LaTeX Workshop extension picks up the build recipe in `.vscode/settings.json` automatically (build on save, or `Ctrl+Alt+B`).
