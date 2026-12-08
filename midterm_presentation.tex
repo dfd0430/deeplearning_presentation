@@ -64,8 +64,8 @@
     \draw[arr] (llm) -- (distort);
     \draw[arr] (distort) -- (out1);
 
-    \node[font=\scriptsize, below=2mm of doc1, align=center, text width=2.6cm] {requirements \emph{or}\\example document};
-    \node[font=\scriptsize, below=2mm of llm, align=center, text width=3cm] {one prompt: requirement\\+ rule to violate};
+    \node[font=\scriptsize, below=2mm of doc1, align=center, text width=2.6cm] {example document};
+    \node[font=\scriptsize, below=2mm of llm, align=center, text width=3cm] {one prompt: example document\\+ rule to violate};
     \node[font=\scriptsize, below=2mm of distort, align=center, text width=2.6cm] {blur / skew / noise};
     \node[font=\scriptsize, below=2mm of out1, align=center, text width=2.6cm] {};
 
@@ -103,7 +103,7 @@
     }
 
     % input/output
-    \node[box, left=18mm of ctx] (in2) {example documents\\+ requirements};
+    \node[box, left=18mm of ctx] (in2) {example documents};
     \node[box, right=18mm of qual] (out2) {Test cases\\\& test assets};
     \draw[arr] (in2) -- (ctx);
     \draw[arr] (qual) -- (out2);
