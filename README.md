@@ -1,4 +1,4 @@
-# Midterm Presentation — Agentic Testing Factory (BarmeniaGothaer)
+# Midterm Update — Barmenia Gothaer Team 3
 
 Midterm pitch for the GenAI/Agentic AI Challenge (Universität zu Köln), Dec 8, 2026.
 

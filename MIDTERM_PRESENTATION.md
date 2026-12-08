@@ -1,5 +1,5 @@
 # Midterm Presentation — Content Outline
-**BarmeniaGothaer Team · Agentic Testing Factory**
+**Midterm Update — Barmenia Gothaer Team 3**
 Dec 8, 2026 · 14:00–14:40 slot (BarmeniaGothaer teams) · 10 min per team (talk + Q&A) · Partners: Maren Quambusch, Sascha Arndt
 
 Required coverage (per organizer email): (1) understanding of the use case, (2) proposed approach/solution, (3) planned next steps, (4) open questions for the industry partners. **No results expected at this stage.**
@@ -9,8 +9,7 @@ Target: ~6–7 min talking (8 slides), leaving ~3 min for partner feedback/Q&A.
 ---
 
 ## Slide 1 — Title
-- Team name (placeholder — fill in)
-- "Agentic Testing Factory — Midterm Update"
+- "Midterm Update — Barmenia Gothaer Team 3"
 - Names, date, course (GenAI/Agentic AI Challenge, Uni Köln), partner: BarmeniaGothaer
 
 **Speaker notes:** 10 seconds. Just orient the room.
