@@ -27,24 +27,22 @@
 % ---------------------------------------------------------
 \begin{frame}{Our understanding of the use case}
   \begin{itemize}
-    \item BarmeniaGothaer needs to test systems that consume \textbf{business documents} (specs, forms, claims, contracts).
-    \item Brief: given business requirements \emph{or} example documents, \textbf{auto-generate test cases at scale}.
-    \item Generated artifacts should look like \textbf{real-world documents}.
+    \item \textbf{The challenge:} Manual and time-consuming test preparation.
+    \item \textbf{The input:} Business requirements, specifications and existing test data.
+    \item \textbf{The objective:} Generate diverse, realistic and business-relevant test assets.
   \end{itemize}
-  \vfill
-  \begin{block}{In our own words}
-    Turn a requirements document into a diverse, labeled corpus of realistic test documents that downstream systems can be tested against.
-  \end{block}
 \end{frame}
 
 % ---------------------------------------------------------
-\begin{frame}{Scope we're focusing on for the MVP}
-  \begin{enumerate}
-    \item \textbf{Rule derivation} — per file type, derive the rule set a valid document must follow.
-    \item \textbf{Document generation} — generate documents per requirement, deliberately varying \emph{which} rule is violated or missing per file.
-    \item \textbf{Realism / degradation} — blur, skew, noise, scan artifacts, handwritten-style rendering.
-  \end{enumerate}
-  \vspace{0.3cm}
+\begin{frame}{Proposed MVP Scope}
+  \textbf{Generating realistic and diverse test documents}
+  \begin{itemize}
+    \item \textbf{Input:} Requirements and document specifications.
+    \item \textbf{Rule extraction:} Identify fields, formats and constraints.
+    \item \textbf{Document generation:} Create valid and intentionally flawed documents.
+    \item \textbf{Variations:} Missing fields, incorrect values and rule violations.
+    \item \textbf{Realism:} PDF, Word, scanned and distorted documents.
+  \end{itemize}
 \end{frame}
 
 % ---------------------------------------------------------

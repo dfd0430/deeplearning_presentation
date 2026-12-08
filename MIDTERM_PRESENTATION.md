@@ -18,23 +18,22 @@ Target: ~6–7 min talking (8 slides), leaving ~3 min for partner feedback/Q&A.
 ---
 
 ## Slide 2 — Our understanding of the use case
-- BarmeniaGothaer needs to test systems that consume **business documents** (specs, forms, claims, contracts).
+- **The challenge:**Manual and time-consuming test preparation.
 - Barmenia's brief: given business requirements, **auto-generate business test cases/scenarios at scale**.
-- Generated artifacts should look like **real-world documents**, not clean synthetic ones.
-- Restated in our own words: *"Turn a requirements document into a diverse, labeled corpus of test documents — across formats and realism levels — that downstream systems can be tested against."*
+- **The input:** Business requirements, specifications and existing test data.
+- **The objective:** Generate diverse, realistic and business-relevant test assets.
 
 **Speaker notes:** Show we actually read and internalized the brief, not just paraphrased it. This is the slide where you prove problem understanding.
 
 ---
 
-## Slide 3 — Scope we're focusing on for the MVP
-- **Input:** one or more requirement documents (what fields/rules a document of a given type must satisfy).
-- **Step 1 — Rule derivation:** per file type, derive the rule set a valid document must follow (required fields, formats, constraints).
-- **Step 2 — Document generation:** generate documents per requirement, **deliberately varying which requirement is violated or missing** per generated file — this is what makes the corpus useful for testing, not just demo data.
-- **Step 3 — Realism / degradation:** apply a distortion step (blur, skew, noise, scan-like artifacts, handwritten-style rendering) so the corpus matches what Barmenia actually receives in practice, not idealized PDFs.
-- **File types in scope first:** digital documents (PDF, Word/text) **and** scanned/handwritten-style documents — we're including the harder, degraded-document case early since it's central to the brief, not an afterthought.
-
-**Speaker notes:** This slide shows you scoped deliberately, and that your scope boundary matches what Barmenia themselves defined as MVP — reassures them you're not scope-creeping or missing the point.
+## Slide 3 — Proposed MVP Scope
+**Generating realistic and diverse test documents**
+- **Input:** Requirements and document specifications.
+- **Rule extraction:** Identify fields, formats and constraints.
+- **Document generation:** Create valid and intentionally flawed documents.
+- V**ariations:** Missing fields, incorrect values and rule violations.
+- **Realism:** PDF, Word, scanned and distorted documents.
 
 ---
 
